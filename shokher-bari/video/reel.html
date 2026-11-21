@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --teal:#0f4c5c; --teal2:#16697a; --gold:#c9a24a; --gold2:#e6c372; --cream:#f9f7eb; --red:#d64545; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; overflow:hidden; font-family:'Noto Sans Bengali',sans-serif; background:#000; }
+  #stage { position:absolute; inset:0; overflow:hidden; }
+  #bg { position:absolute; inset:0; }
+  #band { position:absolute; left:0; right:0; top:0; height:720px;
+          background:linear-gradient(160deg,var(--teal),var(--teal2)); }
+  #band:after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:110px; background:var(--cream);
+          clip-path:polygon(0 100%,100% 0,100% 100%); }
+  .t { position:absolute; left:0; right:0; text-align:center; opacity:0; will-change:transform,opacity; }
+  .h { font-weight:700; color:#fff; font-size:120px; line-height:1.15; }
+  .h.dark { color:var(--teal); }
+  .gold { color:var(--gold2); }
+  .pill { display:inline-block; padding:10px 46px; border-radius:70px; font-weight:700; font-size:66px; }
+  .red { background:var(--red); color:#fff; }
+  .gpill { background:var(--gold); color:var(--teal); }
+  .badge { position:absolute; left:70px; top:120px; width:170px; height:170px; border-radius:50%;
+           background:var(--gold); color:var(--teal); font-weight:700; font-size:120px;
+           display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px #0005; opacity:0; }
+  .tip { font-weight:700; color:#fff; font-size:66px; line-height:1.2; white-space:nowrap; text-align:left; left:265px !important; right:auto !important; }
+  .tip.gold { color:var(--gold2); }
+  #band.dark:after { display:none; }
+  .sub { font-weight:700; font-size:58px; color:var(--teal); }
+  #room { position:absolute; left:90px; top:700px; width:900px; height:700px; border-radius:28px; overflow:hidden;
+          box-shadow:0 30px 70px #0f4c5c55; border:8px solid var(--gold); transform-origin:50% 50%; }
+  #cap { position:absolute; left:60px; right:60px; top:1450px; text-align:center; }
+  #cap span { display:inline-block; background:#0f4c5ce6; color:#fff; font-size:50px; font-weight:700;
+          padding:14px 30px; border-radius:18px; line-height:1.35; }
+  #brand { position:absolute; left:0; right:0; top:1665px; display:flex; justify-content:center; align-items:center; gap:22px; }
+  #brand img { width:110px; height:110px; border-radius:20px; border:4px solid var(--gold); object-fit:contain; background:var(--cream); }
+  #brand div { color:var(--teal); font-size:40px; font-weight:700; line-height:1.2; }
+  #brand div span { display:block; color:var(--gold); font-size:24px; letter-spacing:3px; font-weight:400; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         background:radial-gradient(circle at 50% 45%, #fffdf5, var(--cream)); opacity:0; }
+  #end img { width:420px; height:420px; border-radius:40px; border:8px solid var(--gold); object-fit:contain; background:var(--cream);
+             box-shadow:0 30px 70px #0f4c5c40; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="band"></div>
+
+  <!-- ROOM -->
+  <svg id="room" viewBox="0 0 900 700">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#eaf6fb"/></linearGradient>
+      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4f6"/><stop offset=".5" stop-color="#c9d6db"/><stop offset="1" stop-color="#f6fafb"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect id="wall" x="0" y="0" width="900" height="560" fill="#6b665e"/>
+    <rect x="0" y="0" width="900" height="14" fill="#0002"/>
+    <!-- floor -->
+    <rect x="0" y="560" width="900" height="140" fill="#b8895a"/>
+    <g stroke="#9c7046" stroke-width="3">
+      <line x1="0" y1="600" x2="900" y2="600"/><line x1="0" y1="645" x2="900" y2="645"/>
+      <line x1="150" y1="560" x2="150" y2="600"/><line x1="420" y1="560" x2="420" y2="600"/><line x1="700" y1="560" x2="700" y2="600"/>
+      <line x1="280" y1="600" x2="280" y2="645"/><line x1="560" y1="600" x2="560" y2="645"/><line x1="820" y1="600" x2="820" y2="645"/>
+      <line x1="100" y1="645" x2="100" y2="700"/><line x1="380" y1="645" x2="380" y2="700"/><line x1="650" y1="645" x2="650" y2="700"/>
+    </g>
+    <rect x="0" y="552" width="900" height="10" fill="#fff6"/>
+    <!-- window -->
+    <rect x="100" y="130" width="200" height="230" rx="6" fill="url(#sky)" stroke="#fff" stroke-width="10"/>
+    <line x1="200" y1="130" x2="200" y2="360" stroke="#fff" stroke-width="8"/>
+    <line x1="100" y1="245" x2="300" y2="245" stroke="#fff" stroke-width="8"/>
+    <circle cx="255" cy="175" r="22" fill="#ffd66b"/>
+    <!-- light rays window -> mirror -->
+    <polygon id="rays" points="300,140 300,360 620,470 620,90" fill="#fff3c4" opacity="0"/>
+    <!-- curtains -->
+    <rect id="curL" x="60" y="110" width="60" height="280" fill="#16697a"/>
+    <rect id="curR" x="280" y="110" width="60" height="280" fill="#16697a"/>
+    <rect id="rod" x="50" y="100" width="300" height="10" rx="5" fill="#c9a24a"/>
+    <!-- mirror -->
+    <g id="mirror" opacity="0">
+      <rect x="610" y="70" width="210" height="370" rx="105" fill="#c9a24a"/>
+      <rect x="622" y="82" width="186" height="346" rx="93" fill="url(#mir)"/>
+      <rect id="mref" x="660" y="160" width="90" height="110" rx="4" fill="#dff1f8" opacity=".9"/>
+      <line x1="650" y1="120" x2="700" y2="90" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <!-- pendant lamp -->
+    <line x1="450" y1="0" x2="450" y2="70" stroke="#333" stroke-width="4"/>
+    <circle id="lampglow" cx="450" cy="100" r="160" fill="url(#glow)" opacity="0"/>
+    <path d="M410 100 Q450 50 490 100 Z" fill="#0f4c5c"/>
+    <circle id="bulb" cx="450" cy="104" r="10" fill="#777"/>
+    <!-- storage cabinet -->
+    <g id="cab">
+      <rect x="650" y="465" width="210" height="95" rx="6" fill="#e7dcc6" stroke="#b89f73" stroke-width="4"/>
+      <rect x="660" y="475" width="190" height="75" fill="#8a7454"/>
+      <g id="cabItems"></g>
+      <rect id="door" x="660" y="475" width="190" height="75" fill="#f2e9d6" stroke="#b89f73" stroke-width="3"/>
+      <circle id="knob" cx="755" cy="512" r="6" fill="#c9a24a"/>
+    </g>
+    <!-- sofa -->
+    <g id="sofa">
+      <g id="legs"><rect x="335" y="520" width="14" height="40" fill="#5a3d22"/><rect x="571" y="520" width="14" height="40" fill="#5a3d22"/></g>
+      <g id="sofaBody">
+        <rect x="300" y="400" width="320" height="120" rx="20" fill="#0f4c5c"/>
+        <rect x="300" y="440" width="60" height="120" rx="16" fill="#0c3e4b"/>
+        <rect x="560" y="440" width="60" height="120" rx="16" fill="#0c3e4b"/>
+        <rect x="350" y="470" width="220" height="90" rx="10" fill="#16697a"/>
+        <rect x="372" y="420" width="80" height="60" rx="14" fill="#c9a24a"/>
+        <rect x="470" y="420" width="80" height="60" rx="14" fill="#e6c372"/>
+      </g>
+    </g>
+    <!-- clutter boxes -->
+    <g id="clutter"></g>
+    <!-- dim overlay -->
+    <rect id="dim" x="0" y="0" width="900" height="700" fill="#0b1416" opacity=".45"/>
+  </svg>
+
+  <!-- TEXT LAYERS -->
+  <div class="t h" id="s1a" style="top:170px">ছোট ফ্ল্যাটে</div>
+  <div class="t h gold" id="s1b" style="top:330px">দম বন্ধ লাগে? 😩</div>
+
+  <div class="t h" id="s2a" style="top:135px">ভাঙচুর ছাড়াই</div>
+  <div class="t h gold" id="s2b" style="top:300px">বড় দেখাবে!</div>
+  <div class="t" id="s2c" style="top:480px"><span class="pill red">৩টি সহজ উপায় 👇</span></div>
+
+  <div class="badge" id="b1">১</div>
+  <div class="t tip" id="s3a" style="top:135px">জানালার উল্টো দিকে</div>
+  <div class="t tip gold" id="s3b" style="top:235px">বড় আয়না 🪞</div>
+  <div class="t" id="s3c" style="top:470px"><span class="pill gpill">আলো দ্বিগুণ = ঘর দ্বিগুণ বড়</span></div>
+
+  <div class="badge" id="b2">২</div>
+  <div class="t tip" id="s4a" style="top:135px">হালকা রঙের দেয়াল 🎨</div>
+  <div class="t tip gold" id="s4b" style="top:235px">+ সিলিং থেকে পর্দা</div>
+  <div class="t" id="s4c" style="top:470px"><span class="pill gpill">ঘর উঁচু ও খোলামেলা</span></div>
+
+  <div class="badge" id="b3">৩</div>
+  <div class="t tip" id="s5a" style="top:135px">পায়া-ওয়ালা ফার্নিচার 🛋️</div>
+  <div class="t tip gold" id="s5b" style="top:235px">+ লুকানো স্টোরেজ</div>
+  <div class="t" id="s5c" style="top:470px"><span class="pill gpill">মেঝে দেখা গেলে ঘর বড় লাগে</span></div>
+
+  <div id="cap"><span id="capText"></span></div>
+  <div id="brand"><img src="../logo.jpg" alt=""><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+
+  <!-- END CARD -->
+  <div id="end">
+    <div class="t h dark" id="e1" style="position:relative; font-size:96px">পরের পর্বে আরও টিপস!</div>
+    <div style="height:50px"></div>
+    <img id="elogo" src="../logo.jpg" alt="">
+    <div style="height:50px"></div>
+    <div class="t" id="e2" style="position:relative"><span class="pill gpill" style="font-size:60px">💾 সেভ করুন • ➕ ফলো করুন</span></div>
+    <div style="height:40px"></div>
+    <div class="t h dark" id="e3" style="position:relative; font-size:68px">আপনার শখের বাড়ি সাজাতে</div>
+    <div style="height:24px"></div>
+    <div class="t" id="e4" style="position:relative"><span class="pill red" style="font-size:72px">আজই যোগাযোগ করুন 📞</span></div>
+  </div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ramp = (t,a,b) => clamp((t-a)/(b-a));
+const eo = x => 1 - Math.pow(1-x, 3);
+const eio = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const back = x => { const c=1.70158, c3=c+1; return 1 + c3*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const lerp = (a,b,x) => a + (b-a)*x;
+const mix = (c1,c2,x) => { const p=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+  const a=p(c1), b=p(c2); return 'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],x))).join(',')+')'; };
+
+// text layer timing [id, in, out]
+const layers = [
+  ['s1a',0.05,2.25],['s1b',0.35,2.25],
+  ['s2a',2.4,5.55],['s2b',2.75,5.55],['s2c',3.6,5.55],
+  ['b1',5.7,13.1],['s3a',5.8,13.1],['s3b',6.5,13.1],['s3c',9.8,13.1],
+  ['b2',13.2,20.65],['s4a',13.3,20.65],['s4b',15.6,20.65],['s4c',18.05,20.65],
+  ['b3',20.8,27.3],['s5a',20.9,27.3],['s5b',24.65,27.3],['s5c',23.15,24.6],
+];
+const endLayers = [['e1',27.6],['elogo',28.4],['e2',29.3],['e3',31.0],['e4',31.6]];
+
+const caps = [
+  [0.0,2.3,'আপনার ফ্ল্যাট কি খুব ছোট লাগে?'],
+  [2.3,5.6,'দেয়াল না ভেঙেই বড় দেখানোর ৩টি উপায়!'],
+  [5.6,9.7,'এক: জানালার ঠিক উল্টো দিকে একটা বড় আয়না লাগান।'],
+  [9.7,13.1,'আলো দ্বিগুণ হবে, ঘরও দ্বিগুণ বড় লাগবে।'],
+  [13.1,17.9,'দুই: দেয়ালে হালকা রং দিন, আর পর্দা সিলিংয়ের কাছ থেকে লাগান।'],
+  [17.9,20.7,'ঘর উঁচু আর খোলামেলা দেখাবে।'],
+  [20.7,24.5,'তিন: পায়া-ওয়ালা ফার্নিচার নিন, যাতে মেঝে দেখা যায়।'],
+  [24.5,27.3,'আর জিনিসপত্র রাখুন লুকানো স্টোরেজে।'],
+];
+
+// clutter boxes: start pos (floor left) -> cabinet slot
+const boxes = [
+  {x:40,y:500,w:90,h:60,c:'#a0784c', tx:670,ty:500,tw:55,th:45},
+  {x:130,y:470,w:70,h:90,c:'#8d6a44', tx:730,ty:490,tw:50,th:55},
+  {x:60,y:440,w:60,h:60,c:'#c0956a', tx:785,ty:505,tw:55,th:40},
+  {x:200,y:510,w:80,h:50,c:'#9b7a55', tx:680,ty:478,tw:40,th:20},
+];
+const NS='http://www.w3.org/2000/svg';
+boxes.forEach((b,i)=>{ const r=document.createElementNS(NS,'rect'); r.setAttribute('fill',b.c); r.setAttribute('stroke','#5a3d22');
+  r.setAttribute('stroke-width','3'); r.setAttribute('rx','4'); r.id='box'+i; $('clutter').appendChild(r); });
+
+function setRect(el,x,y,w,h){ el.setAttribute('x',x); el.setAttribute('y',y); el.setAttribute('width',w); el.setAttribute('height',h); }
+
+window.render = function(t){
+  // background
+  $('bg').style.background = t < 2.3 ? '#1b2629' : 'var(--cream)';
+  $('band').style.background = t < 2.3 ? 'linear-gradient(160deg,#1b2629,#24363b)' : '';
+  $('band').classList.toggle('dark', t < 2.3);
+
+  // text layers
+  for (const [id,a,b] of layers){
+    const el=$(id), i=ramp(t,a,a+0.35), o=1-ramp(t,b-0.22,b), v=Math.min(i,o);
+    el.style.opacity=v;
+    const s = id.startsWith('b') ? lerp(0.3,1,back(i)) : lerp(0.85,1,back(i));
+    el.style.transform=`translateY(${(1-eo(i))*60}px) scale(${s})`;
+  }
+  // hook shake
+  if (t < 2.25){ const sh = Math.sin(t*55)*6*(1-ramp(t,0.3,1.4)); $('s1b').style.transform += ` translateX(${sh}px)`; }
+
+  // room squeeze / expand
+  const sq = t < 2.3 ? lerp(1,0.78,eo(ramp(t,0,1.2))) : lerp(0.78,1,back(ramp(t,2.35,3.1)));
+  const shake = t<2.3 ? Math.sin(t*40)*4*ramp(t,0.4,1.0) : 0;
+  $('room').style.transform = `translateX(${shake}px) scale(${sq},${t<2.3?lerp(1,0.9,eo(ramp(t,0,1.2))):lerp(0.9,1,back(ramp(t,2.35,3.1)))})`;
+
+  // lighting
+  let dim = 0.45;
+  dim = lerp(dim,0.32,ramp(t,2.4,3.2));
+  dim = lerp(dim,0.12,ramp(t,9.8,11.0));
+  dim = lerp(dim,0.0,ramp(t,14.0,15.4));
+  $('dim').setAttribute('opacity',dim);
+
+  // mirror
+  const m = ramp(t,6.5,7.6);
+  $('mirror').setAttribute('opacity',m);
+  $('mirror').setAttribute('transform',`translate(0,${(1-eo(m))*-80})`);
+  const r = ramp(t,9.8,10.6)*(1-ramp(t,13.0,13.8));
+  $('rays').setAttribute('opacity',0.45*r*(0.85+0.15*Math.sin(t*6)));
+
+  // wall color + curtains
+  const wc = eio(ramp(t,14.0,15.3));
+  $('wall').setAttribute('fill', mix('#6b665e','#f4efe3',wc));
+  const cu = eio(ramp(t,15.7,17.0));
+  const cy=lerp(110,24,cu), ch=lerp(280,536,cu), cw=lerp(60,78,cu);
+  setRect($('curL'),lerp(60,36,cu),cy,cw,ch); setRect($('curR'),lerp(280,286,cu),cy,cw,ch);
+  $('rod').setAttribute('y',lerp(100,16,cu)); $('rod').setAttribute('x',lerp(50,26,cu)); $('rod').setAttribute('width',lerp(300,348,cu));
+  // "taller" stretch pulse on room
+  const tall = Math.sin(Math.PI*ramp(t,18.1,19.2))*0.03;
+  if (tall) $('room').style.transform += ` scaleY(${1+tall})`;
+
+  // sofa lift
+  const L = back(ramp(t,21.6,22.5));
+  $('sofaBody').setAttribute('transform',`translate(0,${-40*clamp(L)*1 - (L>1?(L-1)*40:0)})`);
+  $('legs').setAttribute('transform',`translate(0,${0}) scale(1,1)`);
+  $('legs').setAttribute('opacity', ramp(t,21.6,21.9));
+
+  // storage: door opens, boxes fly in, door closes
+  const open = eio(ramp(t,24.7,25.1)) * (1-eio(ramp(t,26.2,26.6)));
+  $('door').setAttribute('width',lerp(190,8,open)); $('knob').setAttribute('opacity',1-open);
+  boxes.forEach((b,i)=>{
+    const k = eio(ramp(t,25.0+i*0.15,25.6+i*0.15));
+    const arc = Math.sin(Math.PI*k)*-90;
+    const el=$('box'+i);
+    setRect(el, lerp(b.x,b.tx,k), lerp(b.y,b.ty,k)+arc, lerp(b.w,b.tw,k), lerp(b.h,b.th,k));
+    // once inside & door closing, hide behind door by moving to cabItems layer
+    const inside = k>=1;
+    if (inside && el.parentNode.id!=='cabItems') $('cabItems').appendChild(el);
+    if (!inside && el.parentNode.id!=='clutter') $('clutter').appendChild(el);
+  });
+
+  // lamp on at the end of tip 3
+  const lamp = ramp(t,26.0,26.6);
+  $('lampglow').setAttribute('opacity',lamp); $('bulb').setAttribute('fill', mix('#777777','#fff3c4',lamp));
+
+  // captions
+  const c = caps.find(c=>t>=c[0] && t<c[1]);
+  $('capText').textContent = c ? c[2] : '';
+  $('cap').style.opacity = c ? 1 : 0;
+  $('brand').style.opacity = (t>=2.3 && t<27.3) ? 1 : 0;
+
+  // end card
+  const e = ramp(t,27.3,27.7);
+  $('end').style.opacity = e;
+  $('end').style.transform = `scale(${lerp(1.08,1,eo(e))})`;
+  for (const [id,a] of endLayers){
+    const el=$(id), i=ramp(t,a,a+0.4);
+    el.style.opacity=i;
+    el.style.transform = `translateY(${(1-eo(i))*50}px) scale(${lerp(0.8,1,back(i))})`;
+  }
+  // logo gentle pulse + CTA pulse
+  if (t>29) $('elogo').style.transform += ` scale(${1+0.02*Math.sin((t-29)*4)})`;
+  if (t>32.1) $('e4').style.transform += ` scale(${1+0.05*Math.abs(Math.sin((t-32.1)*5))})`;
+
+  // flash transitions
+  const fl = [2.3,5.6,13.1,20.7].reduce((m,x)=>Math.max(m, 1-Math.abs(t-x)/0.12),0);
+  $('flash').style.opacity = clamp(fl)*0.85;
+};
+render(0);
+</script>
+</body>
+</html>
