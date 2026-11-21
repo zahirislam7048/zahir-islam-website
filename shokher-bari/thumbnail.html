@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --teal:#0f4c5c; --teal2:#16697a; --gold:#c9a24a; --gold2:#e6c372; --cream:#f9f7eb; --red:#d64545; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; font-family:'Noto Sans Bengali', sans-serif; background:var(--cream); overflow:hidden; position:relative; }
+
+  /* top band */
+  .top { position:absolute; top:0; left:0; right:0; height:760px;
+         background:linear-gradient(160deg,var(--teal) 0%,var(--teal2) 100%); }
+  .top:after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:120px;
+         background:var(--cream); clip-path:polygon(0 100%,100% 0,100% 100%); }
+  .series { position:absolute; top:90px; left:50%; transform:translateX(-50%);
+         background:var(--gold); color:var(--teal); font-weight:700; font-size:40px;
+         padding:14px 44px; border-radius:60px; white-space:nowrap; }
+
+  .h1 { position:absolute; top:220px; width:100%; text-align:center; color:#fff;
+        font-weight:700; font-size:150px; line-height:1.15; }
+  .h1 .small { font-size:110px; display:block; color:#ffffffcc; position:relative; }
+  .h1 .small:after { content:""; position:absolute; left:250px; right:250px; top:55%;
+        height:14px; background:var(--red); transform:rotate(-6deg); border-radius:8px; }
+
+  /* expansion graphic */
+  .viz { position:absolute; top:690px; left:50%; transform:translateX(-50%); width:880px; height:520px; }
+  .room-s, .room-b { position:absolute; border-radius:24px; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; font-weight:700; }
+  .room-s { left:0; top:140px; width:280px; height:280px; background:#5b6b70; color:#fff; font-size:64px;
+        box-shadow:0 20px 40px #0003; }
+  .room-s span, .room-b span { font-size:30px; font-weight:400; opacity:.9; }
+  .room-b { right:0; top:0; width:460px; height:520px; background:#fff; color:var(--teal);
+        font-size:64px; border:10px solid var(--gold); box-shadow:0 30px 60px #0f4c5c40; }
+  .room-b .sun { width:120px; height:120px; border-radius:50%; background:radial-gradient(var(--gold2),var(--gold));
+        margin-bottom:24px; box-shadow:0 0 60px var(--gold2); }
+  .arrow { position:absolute; left:300px; top:230px; width:110px; height:100px; }
+
+  .h2 { position:absolute; top:1250px; width:100%; text-align:center; color:var(--teal);
+        font-weight:700; font-size:120px; line-height:1.1; }
+  .h2 b { color:var(--gold); }
+  .h3 { position:absolute; top:1410px; width:100%; text-align:center; color:var(--teal);
+        font-weight:700; font-size:64px; }
+  .num { display:inline-block; background:var(--red); color:#fff; border-radius:20px; padding:0 26px; margin:0 6px; }
+
+  .brand { position:absolute; bottom:70px; width:100%; display:flex; align-items:center; justify-content:center; gap:26px; }
+  .brand img { width:200px; height:200px; border-radius:28px; border:5px solid var(--gold); object-fit:contain; background:#f9f7eb; }
+  .brand div { color:var(--teal); font-size:46px; font-weight:700; line-height:1.25; }
+  .brand div span { display:block; color:var(--gold); font-size:30px; letter-spacing:3px; font-weight:400; }
+</style>
+</head>
+<body>
+  <div class="top"></div>
+  <div class="series">শখের বাড়ি টিপস • পর্ব ২</div>
+
+  <div class="h1">
+    <span class="small">ছোট ফ্ল্যাট?</span>
+    বড় দেখাবে!
+  </div>
+
+  <div class="viz">
+    <div class="room-s">৮০০<span>স্কয়ার ফিট</span></div>
+    <svg class="arrow" viewBox="0 0 110 100"><path d="M5 50 H80 M55 15 L95 50 L55 85" stroke="#c9a24a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="room-b"><div class="sun"></div>১২০০<span>স্কয়ার ফিটের লুক</span></div>
+  </div>
+
+  <div class="h2">ভাঙচুর <b>ছাড়াই!</b></div>
+  <div class="h3">মাত্র <span class="num">৩টি</span> সহজ উপায় 👇</div>
+
+  <div class="brand">
+    <img src="logo.jpg" alt="">
+    <div>শখের বাড়ি<span>INTERIOR DESIGN</span></div>
+  </div>
+</body>
+</html>
