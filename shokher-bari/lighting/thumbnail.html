@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<script src="scenes.js"></script>
+<style>
+  :root { --teal:#0f4c5c; --teal2:#16697a; --gold:#c9a24a; --gold2:#e6c372; --cream:#f9f7eb; --red:#d64545; --green:#2e9e5b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; overflow:hidden; font-family:'Noto Sans Bengali',sans-serif; background:var(--cream); position:relative; }
+  .band { position:absolute; left:0; right:0; top:0; height:640px; background:linear-gradient(160deg,var(--teal),var(--teal2)); }
+  .band:after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:110px; background:var(--cream); clip-path:polygon(0 100%,100% 0,100% 100%); }
+  .series { position:absolute; top:80px; left:50%; transform:translateX(-50%); background:var(--gold); color:var(--teal);
+            font-weight:700; font-size:40px; padding:12px 44px; border-radius:60px; white-space:nowrap; }
+  .h1 { position:absolute; top:190px; width:100%; text-align:center; color:#fff; font-weight:700; font-size:126px; line-height:1.15; }
+  .h1 b { color:var(--gold2); }
+  .room { position:absolute; left:60px; top:620px; width:960px; height:747px; border-radius:30px; overflow:hidden; border:10px solid var(--gold);
+          box-shadow:0 30px 70px #0f4c5c55; }
+  .room > div.sc { position:absolute; inset:0; }
+  .warm { clip-path:inset(0 0 0 50%); }
+  .line { position:absolute; top:0; bottom:0; left:calc(50% - 6px); width:12px; background:#fff; box-shadow:0 0 30px #fff; }
+  .tag { position:absolute; top:26px; padding:8px 26px; border-radius:40px; font-weight:700; font-size:46px; color:#fff; }
+  .k { position:absolute; bottom:30px; padding:6px 24px; border-radius:20px; font-weight:700; font-size:50px; background:#fff; }
+  .h2 { position:absolute; top:1400px; width:100%; text-align:center; color:var(--teal); font-weight:700; font-size:110px; }
+  .h2 span { background:var(--red); color:#fff; padding:0 34px; border-radius:30px; }
+  .brand { position:absolute; bottom:70px; width:100%; display:flex; align-items:center; justify-content:center; gap:24px; }
+  .brand img { width:170px; height:170px; border-radius:26px; border:5px solid var(--gold); object-fit:contain; background:var(--cream); }
+  .brand div { color:var(--teal); font-size:46px; font-weight:700; line-height:1.25; }
+  .brand div span { display:block; color:var(--gold); font-size:28px; letter-spacing:3px; font-weight:400; }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <div class="series">শখের বাড়ি টিপস • লাইটিং</div>
+  <div class="h1">বেডরুমে<br><b>সাদা লাইট?</b> 💡</div>
+  <div class="room">
+    <div class="sc" id="c"></div>
+    <div class="sc warm" id="w"></div>
+    <div class="line"></div>
+    <div class="tag" style="left:26px;background:#4a78c2">❌ সাদা লাইট</div>
+    <div class="tag" style="right:26px;background:var(--green)">✅ ওয়ার্ম লাইট</div>
+    <div class="k" style="left:26px;color:#4a78c2">৬৫০০K</div>
+    <div class="k" style="right:26px;color:#b86a10">৩০০০K</div>
+  </div>
+  <div class="h2"><span>ঘুম নষ্ট! 😴</span></div>
+  <div class="brand"><img src="../logo.jpg" alt=""><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+<script>
+  document.getElementById('c').innerHTML=bedroomSVG('cold');
+  document.getElementById('w').innerHTML=bedroomSVG('warm');
+</script>
+</body>
+</html>

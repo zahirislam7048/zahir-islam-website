@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --teal:#0f4c5c; --teal2:#16697a; --gold:#c9a24a; --gold2:#e6c372; --cream:#f9f7eb; --red:#d64545; --green:#2e9e5b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; overflow:hidden; font-family:'Noto Sans Bengali',sans-serif; background:var(--cream); }
+  #band { position:absolute; left:0; right:0; top:0; height:720px; background:linear-gradient(160deg,var(--teal),var(--teal2)); }
+  #band:after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:110px; background:var(--cream); clip-path:polygon(0 100%,100% 0,100% 100%); }
+  .t { position:absolute; left:0; right:0; text-align:center; opacity:0; }
+  .h { font-weight:700; color:#fff; font-size:112px; line-height:1.15; }
+  .gold { color:var(--gold2); }
+  .pill { display:inline-block; padding:8px 44px; border-radius:70px; font-weight:700; font-size:64px; }
+  .red { background:var(--red); color:#fff; } .gp { background:var(--gold); color:var(--teal); } .wp { background:#fff; color:var(--teal); }
+  .lab { font-weight:700; color:#fff; font-size:76px; }
+  #room { position:absolute; left:90px; top:700px; width:900px; height:700px; border-radius:28px; overflow:hidden;
+          box-shadow:0 30px 70px #0f4c5c55; border:8px solid var(--gold); background:#fff; }
+  #bedCold,#bedWarm,#study,#box { position:absolute; inset:0; transform-origin:50% 60%; }
+  #wipe { position:absolute; top:0; bottom:0; width:10px; background:#fff; box-shadow:0 0 30px #fff; }
+  .tag { position:absolute; top:24px; padding:6px 22px; border-radius:40px; font-weight:700; font-size:40px; color:#fff; }
+  #mag { position:absolute; width:300px; height:300px; border-radius:50%; border:14px solid var(--teal);
+         left:300px; top:230px; opacity:0; box-shadow:0 20px 40px #0004; background:#ffffff10; }
+  #mag:after { content:""; position:absolute; width:30px; height:140px; background:var(--teal); border-radius:14px;
+         right:-60px; bottom:-120px; transform:rotate(-45deg); }
+  #cap { position:absolute; left:60px; right:60px; top:1450px; text-align:center; }
+  #cap span { display:inline-block; background:#0f4c5ce6; color:#fff; font-size:50px; font-weight:700; padding:14px 30px; border-radius:18px; line-height:1.35; }
+  #brand { position:absolute; left:0; right:0; top:1665px; display:flex; justify-content:center; align-items:center; gap:22px; }
+  #brand img { width:110px; height:110px; border-radius:20px; border:4px solid var(--gold); object-fit:contain; background:var(--cream); }
+  #brand div { color:var(--teal); font-size:40px; font-weight:700; line-height:1.2; }
+  #brand div span { display:block; color:var(--gold); font-size:24px; letter-spacing:3px; font-weight:400; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         background:radial-gradient(circle at 50% 45%, #fffdf5, var(--cream)); opacity:0; }
+  #end .t { position:relative; }
+  #end img { width:420px; height:420px; border-radius:40px; border:8px solid var(--gold); object-fit:contain; background:var(--cream); box-shadow:0 30px 70px #0f4c5c40; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; }
+</style>
+<script src="scenes.js"></script>
+</head>
+<body>
+  <div id="band"></div>
+
+  <div id="room">
+    <div id="bedCold"></div>
+    <div id="bedWarm"></div>
+    <div id="study"></div>
+    <div id="box"></div>
+    <div id="wipe"></div>
+    <div class="tag" id="tagC" style="left:24px;background:#4a78c2">❌ সাদা লাইট</div>
+    <div class="tag" id="tagW" style="right:24px;background:var(--green)">✅ ওয়ার্ম লাইট</div>
+    <div id="mag"></div>
+  </div>
+
+  <!-- S1 hook (visible from frame 0) -->
+  <div class="t h" id="s1a" style="top:150px">বেডরুমে সাদা লাইট?</div>
+  <div class="t" id="s1b" style="top:330px"><span class="pill red" style="font-size:96px">এটা ভুল! ❌</span></div>
+  <!-- S2 -->
+  <div class="t lab" id="s2a" style="top:130px">🛏️ বেডরুম</div>
+  <div class="t" id="s2b" style="top:255px"><span class="pill gp" style="font-size:66px;white-space:nowrap">ওয়ার্ম লাইট • ২৭০০–৩০০০K</span></div>
+  <div class="t" style="top:420px; opacity:1"><span class="pill wp" id="s2c" style="opacity:0">😌 আরাম</span>&nbsp;&nbsp;<span class="pill wp" id="s2d" style="opacity:0">😴 ভালো ঘুম</span></div>
+  <!-- S3 -->
+  <div class="t lab" id="s3a" style="top:130px">🍳📚 রান্নাঘর ও পড়ার ঘর</div>
+  <div class="t" id="s3b" style="top:255px"><span class="pill wp" style="font-size:66px;white-space:nowrap">ন্যাচারাল হোয়াইট • ৪০০০K</span></div>
+  <div class="t" id="s3c" style="top:420px"><span class="pill gp">👀 সব পরিষ্কার দেখা যায়</span></div>
+  <!-- S4 -->
+  <div class="t lab" id="s4a" style="top:150px">🔍 বাল্ব কেনার সময়</div>
+  <div class="t" id="s4b" style="top:290px"><span class="pill gp" style="font-size:80px">প্যাকেটে "K" দেখুন</span></div>
+
+  <div id="cap"><span id="capText"></span></div>
+  <div id="brand"><img src="../logo.jpg" alt=""><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+
+  <div id="end">
+    <div class="t h" id="e1" style="color:var(--teal);font-size:92px">আরও টিপস পেতে</div>
+    <div style="height:40px"></div>
+    <img id="elogo" class="t" src="../logo.jpg" alt="">
+    <div style="height:50px"></div>
+    <div class="t" id="e2"><span class="pill red" style="font-size:72px">➕ ফলো করুন</span></div>
+    <div style="height:30px"></div>
+    <div class="t" id="e3"><span class="pill gp" style="font-size:60px">💾 সেভ করে রাখুন</span></div>
+  </div>
+  <div id="flash"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+$('bedCold').innerHTML=bedroomSVG('cold'); $('bedWarm').innerHTML=bedroomSVG('warm');
+$('study').innerHTML=studySVG(); $('box').innerHTML=boxSVG();
+const clamp=x=>Math.max(0,Math.min(1,x)), ramp=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+
+// [id, in, out, instant]
+const layers=[
+  ['s1a',0,3.4,true],['s1b',2.05,3.4],
+  ['s2a',3.5,9.0],['s2b',3.75,9.0],['s2c',6.2,9.0],['s2d',7.55,9.0],
+  ['s3a',9.1,14.25],['s3b',9.4,14.25],['s3c',12.1,14.25],
+  ['s4a',14.35,18.5],['s4b',14.7,18.5],
+];
+const caps=[
+  [0,2.05,'বেডরুমে সাদা লাইট জ্বালান?'],[2.05,3.5,'এটা ভুল!'],
+  [3.5,6.2,'বেডরুমে হলুদাভ ওয়ার্ম লাইট দিন,'],[6.2,9.1,'শরীর আরাম পায়, ঘুম ভালো হয়।'],
+  [9.1,12.1,'রান্নাঘর আর পড়ার জায়গায় ন্যাচারাল হোয়াইট,'],[12.1,14.35,'যাতে সব পরিষ্কার দেখা যায়।'],
+  [14.35,18.5,'বাল্ব কেনার সময় প্যাকেটে কেলভিন বা K নম্বরটা দেখে নিন।'],
+];
+const endL=[['e1',18.8],['elogo',19.2],['e2',19.8],['e3',20.3]];
+
+window.render=function(t){
+  for(const [id,a,b,inst] of layers){
+    const el=$(id), i=inst?1:ramp(t,a,a+0.3), o=1-ramp(t,b-0.2,b), v=t<a?0:Math.min(i,o);
+    el.style.opacity=v;
+    el.style.transform=`translateY(${(1-eo(i))*50}px) scale(${lerp(0.8,1,back(i))})`;
+  }
+  // hook: title pulses slightly so first frame already moves
+  if(t<2) $('s1a').style.transform=`scale(${1+0.03*Math.sin(t*9)})`;
+
+  // scene visibility
+  const sBed = t<9.1, sStudy=t>=9.1&&t<14.35, sBox=t>=14.35;
+  $('bedCold').style.display=$('bedWarm').style.display=sBed?'block':'none';
+  $('study').style.display=sStudy?'block':'none';
+  $('box').style.display=sBox?'block':'none';
+
+  // wipe: warm revealed from right to left. 0.25-1.6 half split, then full warm at 3.4
+  let split = lerp(100, 50, eo(ramp(t,0.25,1.3)));          // % from left where warm starts
+  split = lerp(split, 0, eio(ramp(t,3.35,3.9)));
+  $('bedWarm').style.clipPath=`inset(0 0 0 ${split}%)`;
+  $('wipe').style.left=`calc(${split}% - 5px)`;
+  $('wipe').style.opacity = (split>0.5 && split<99.5)?1:0;
+  const tagV = ramp(t,1.1,1.4)*(1-ramp(t,3.2,3.4));
+  $('tagC').style.opacity=tagV; $('tagW').style.opacity=tagV;
+  // warm bedroom: lamp glow breathing
+  $('bedWarm').style.filter = `brightness(${1+0.04*Math.sin(t*3)})`;
+  // slow camera push-in on each scene
+  const push = sBed ? lerp(1,1.08,ramp(t,3.5,9.1)) : sStudy ? lerp(1.0,1.07,ramp(t,9.1,14.35)) : 1;
+  for (const id of ['bedCold','bedWarm','study']) $(id).style.transform=`scale(${push})`;
+
+  // magnifier over 3000K, then move to scale
+  const m=ramp(t,15.0,15.5);
+  $('mag').style.opacity=m*(1-ramp(t,18.2,18.5));
+  const mv=eio(ramp(t,16.6,17.4));
+  $('mag').style.left=lerp(300,-10,mv)+'px'; $('mag').style.top=lerp(230,390,mv)+'px';
+  $('mag').style.transform=`scale(${lerp(0.6,1,back(m))*lerp(1,0.85,mv)})`;
+  const pin=document.querySelector('#box #pin');
+  if(pin){ const p=eio(ramp(t,17.4,18.0)); pin.setAttribute('cx', lerp(150,460,p*0)+0); pin.setAttribute('r', 16+6*Math.abs(Math.sin(t*5))); }
+
+  // captions / brand
+  const c=caps.find(c=>t>=c[0]&&t<c[1]);
+  $('capText').textContent=c?c[2]:''; $('cap').style.opacity=c?1:0;
+  $('brand').style.opacity=t<18.5?1:0;
+
+  // end
+  const e=ramp(t,18.5,18.85); $('end').style.opacity=e; $('end').style.transform=`scale(${lerp(1.08,1,eo(e))})`;
+  for(const [id,a] of endL){ const el=$(id), i=ramp(t,a,a+0.35); el.style.opacity=i;
+    el.style.transform=`translateY(${(1-eo(i))*50}px) scale(${lerp(0.8,1,back(i))})`; }
+  if(t>20.3) $('e2').style.transform+=` scale(${1+0.05*Math.abs(Math.sin((t-20.3)*5))})`;
+
+  const fl=[9.1,14.35].reduce((m,x)=>Math.max(m,1-Math.abs(t-x)/0.12),0);
+  $('flash').style.opacity=clamp(fl)*0.8;
+};
+render(0);
+</script>
+</body>
+</html>
