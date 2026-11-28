@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style> .tip { font-size:60px; top:178px; } #s0a { font-size:84px; } </style>
+<script src="common.js"></script>
+</head>
+<body>
+<div id="band"></div>
+
+<div id="room">
+<svg id="svg" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="560" fill="#f3e9d6"/>
+  <rect y="548" width="900" height="14" fill="#fffaf0"/>
+  <rect y="560" width="900" height="140" fill="#c08a55"/>
+  <g stroke="#a5713f" stroke-width="3"><line x1="0" y1="605" x2="900" y2="605"/><line x1="0" y1="650" x2="900" y2="650"/>
+    <line x1="200" y1="560" x2="200" y2="605"/><line x1="560" y1="560" x2="560" y2="605"/><line x1="380" y1="605" x2="380" y2="650"/><line x1="760" y1="605" x2="760" y2="650"/></g>
+  <!-- window -->
+  <rect x="360" y="90" width="120" height="200" rx="6" fill="#cfe8f3" stroke="#fff" stroke-width="9"/>
+  <line x1="420" y1="90" x2="420" y2="290" stroke="#fff" stroke-width="7"/>
+
+  <!-- 2: calendar -> art -->
+  <g id="calendar" transform="rotate(-4 205 210)">
+    <rect x="150" y="135" width="110" height="150" fill="#fff" stroke="#bbb" stroke-width="3"/>
+    <rect x="150" y="135" width="110" height="34" fill="#d64545"/>
+    <text x="205" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Noto Sans Bengali">২০২৩</text>
+    <g fill="#ddd">
+      <rect x="160" y="180" width="16" height="14"/><rect x="182" y="180" width="16" height="14"/><rect x="204" y="180" width="16" height="14"/><rect x="226" y="180" width="16" height="14"/>
+      <rect x="160" y="200" width="16" height="14"/><rect x="182" y="200" width="16" height="14"/><rect x="204" y="200" width="16" height="14"/><rect x="226" y="200" width="16" height="14"/>
+      <rect x="160" y="220" width="16" height="14"/><rect x="182" y="220" width="16" height="14"/><rect x="204" y="220" width="16" height="14"/><rect x="226" y="220" width="16" height="14"/>
+      <rect x="160" y="240" width="16" height="14"/><rect x="182" y="240" width="16" height="14"/><rect x="204" y="240" width="16" height="14"/><rect x="226" y="240" width="16" height="14"/>
+    </g>
+    <circle cx="205" cy="128" r="5" fill="#555"/>
+  </g>
+  <g id="art" opacity="0">
+    <rect x="135" y="140" width="150" height="120" rx="4" fill="#fff" stroke="#c9a24a" stroke-width="8"/>
+    <rect x="147" y="152" width="126" height="96" fill="#f4ead6"/>
+    <circle cx="240" cy="180" r="15" fill="#e6c372"/>
+    <path d="M147 248 L190 195 L215 222 L240 200 L273 248 Z" fill="#16697a"/>
+  </g>
+
+  <!-- bed (left) -->
+  <rect x="30" y="300" width="34" height="260" rx="8" fill="#0f4c5c"/>
+  <rect x="58" y="488" width="14" height="72" fill="#5a3d22"/><rect x="355" y="488" width="14" height="72" fill="#5a3d22"/>
+  <rect x="50" y="470" width="330" height="22" rx="4" fill="#8a6a3e"/>
+  <rect x="55" y="425" width="320" height="48" rx="10" fill="#fff1da"/>
+  <ellipse cx="105" cy="420" rx="42" ry="16" fill="#fff"/>
+  <rect x="135" y="417" width="240" height="60" rx="10" fill="#c9a24a"/>
+  <!-- 5: under-bed clutter -> storage boxes -->
+  <g id="clutter">
+    <rect x="80" y="515" width="70" height="45" fill="#a0784c" transform="rotate(-8 115 537)"/>
+    <ellipse cx="190" cy="540" rx="45" ry="22" fill="#5b6b8a"/>
+    <rect x="235" y="505" width="55" height="55" fill="#c0956a" transform="rotate(10 262 532)"/>
+    <path d="M300 560 q15 -40 45 -10 q-10 12 -45 10z" fill="#d64545"/>
+    <rect x="150" y="525" width="40" height="18" fill="#e9e3d6" transform="rotate(20 170 534)"/>
+    <path d="M95 500 l30 -12 l10 20 z" fill="#ccc"/>
+  </g>
+  <g id="boxes" opacity="0">
+    <rect x="85" y="505" width="125" height="55" rx="6" fill="#c9a46a" stroke="#9c7a45" stroke-width="3"/>
+    <rect x="220" y="505" width="125" height="55" rx="6" fill="#c9a46a" stroke="#9c7a45" stroke-width="3"/>
+    <g stroke="#a8844d" stroke-width="2"><line x1="85" y1="523" x2="210" y2="523"/><line x1="85" y1="541" x2="210" y2="541"/><line x1="220" y1="523" x2="345" y2="523"/><line x1="220" y1="541" x2="345" y2="541"/></g>
+    <rect x="132" y="512" width="30" height="8" rx="4" fill="#8a6a3e"/><rect x="267" y="512" width="30" height="8" rx="4" fill="#8a6a3e"/>
+  </g>
+
+  <!-- 1: side table with plastic flowers -> real plant -->
+  <rect x="400" y="480" width="60" height="80" rx="4" fill="#e8dcc4" stroke="#b89f73" stroke-width="3"/>
+  <g id="plastic">
+    <rect x="417" y="430" width="26" height="50" rx="6" fill="#9ad3f5"/>
+    <g stroke="#2ecc40" stroke-width="4"><line x1="430" y1="432" x2="410" y2="380"/><line x1="430" y1="432" x2="430" y2="365"/><line x1="430" y1="432" x2="452" y2="382"/></g>
+    <circle cx="410" cy="378" r="15" fill="#ff2fb4"/><circle cx="430" cy="362" r="15" fill="#19e3ff"/><circle cx="452" cy="380" r="15" fill="#f5ff00"/>
+    <circle cx="406" cy="373" r="4" fill="#fff"/><circle cx="426" cy="357" r="4" fill="#fff"/><circle cx="448" cy="375" r="4" fill="#fff"/>
+  </g>
+  <g id="plant" opacity="0">
+    <path d="M410 440 L450 440 L444 480 L416 480 Z" fill="#c9734a"/>
+    <g fill="#3f8f4f">
+      <ellipse cx="410" cy="395" rx="16" ry="38" transform="rotate(-35 410 395)"/>
+      <ellipse cx="452" cy="395" rx="16" ry="38" transform="rotate(35 452 395)"/>
+      <ellipse cx="431" cy="378" rx="15" ry="45"/>
+      <ellipse cx="396" cy="425" rx="12" ry="26" transform="rotate(-65 396 425)" fill="#4fa860"/>
+      <ellipse cx="466" cy="425" rx="12" ry="26" transform="rotate(65 466 425)" fill="#4fa860"/>
+    </g>
+  </g>
+
+  <!-- 4: shelf with many showpieces -> few -->
+  <rect x="520" y="250" width="290" height="12" rx="3" fill="#8a6a3e"/>
+  <g id="many">
+    <circle cx="540" cy="235" r="14" fill="#d64545"/><rect x="560" y="215" width="18" height="35" fill="#f5b400"/>
+    <path d="M590 250 l14 -38 l14 38z" fill="#7d3cff"/><circle cx="635" cy="238" r="12" fill="#19b5c9"/>
+    <rect x="652" y="222" width="22" height="28" fill="#ff7ab8"/><ellipse cx="692" cy="240" rx="14" ry="10" fill="#888"/>
+    <rect x="712" y="210" width="14" height="40" fill="#2ecc40"/><circle cx="742" cy="236" r="14" fill="#ffd700"/>
+    <path d="M762 250 l10 -30 l10 30z" fill="#ff5722"/><rect x="785" y="228" width="18" height="22" fill="#3f51b5"/>
+  </g>
+  <g id="few" opacity="0">
+    <path d="M585 250 q-14 -38 10 -55 q24 17 10 55z" fill="#16697a"/>
+    <rect x="700" y="232" width="70" height="9" fill="#c9a24a"/><rect x="705" y="241" width="62" height="9" fill="#0f4c5c"/>
+  </g>
+
+  <!-- 3: sofa with plastic cover -->
+  <rect x="480" y="390" width="340" height="110" rx="18" fill="#0f4c5c"/>
+  <rect x="470" y="440" width="45" height="120" rx="14" fill="#0c3e4b"/><rect x="785" y="440" width="45" height="120" rx="14" fill="#0c3e4b"/>
+  <rect x="505" y="470" width="290" height="80" rx="10" fill="#16697a"/>
+  <rect x="525" y="410" width="80" height="60" rx="14" fill="#c9a24a"/><rect x="695" y="410" width="80" height="60" rx="14" fill="#e6c372"/>
+  <rect x="490" y="550" width="16" height="12" fill="#5a3d22"/><rect x="794" y="550" width="16" height="12" fill="#5a3d22"/>
+  <g id="cover">
+    <rect x="462" y="380" width="376" height="186" rx="24" fill="#e6f2ff" opacity=".6" stroke="#b9d4ee" stroke-width="3"/>
+    <g stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"><line x1="500" y1="400" x2="560" y2="470"/><line x1="700" y1="395" x2="740" y2="445"/></g>
+    <g stroke="#a9c6e3" stroke-width="3" fill="none"><path d="M560 520 q30 -20 60 0 t60 0"/><path d="M610 440 q20 15 45 0"/></g>
+  </g>
+
+  <!-- markers -->
+  <g id="rings" fill="none" stroke="#d64545" stroke-width="8">
+    <circle id="r1" cx="430" cy="410" r="70" opacity="0"/>
+    <circle id="r2" cx="205" cy="210" r="95" opacity="0"/>
+    <circle id="r3" cx="650" cy="475" r="190" opacity="0"/>
+    <circle id="r4" cx="665" cy="232" r="160" opacity="0" transform="scale(1 .45) translate(0 283)"/>
+    <circle id="r5" cx="215" cy="535" r="150" opacity="0" transform="scale(1 .4) translate(0 800)"/>
+  </g>
+  <g id="checks" font-size="70" font-family="Noto Color Emoji">
+    <text id="c1" x="460" y="380" opacity="0">✅</text>
+    <text id="c2" x="270" y="170" opacity="0">✅</text>
+    <text id="c3" x="770" y="410" opacity="0">✅</text>
+    <text id="c4" x="800" y="225" opacity="0">✅</text>
+    <text id="c5" x="350" y="520" opacity="0">✅</text>
+  </g>
+</svg>
+</div>
+
+<!-- hook -->
+<div class="t h" id="s0a" style="top:150px">ঘর এলোমেলো লাগার কারণ</div>
+<div class="t" id="s0b" style="top:320px"><span class="pill red" style="font-size:92px">এই ৫টি জিনিস! ❌</span></div>
+<!-- items -->
+<div id="items"></div>
+<!-- question -->
+<div class="t h" id="q1" style="top:160px;font-size:92px">আপনার ঘরে কোনটা আছে? 🤔</div>
+<div class="t" id="q2" style="top:330px"><span class="pill gp" style="font-size:80px">💬 কমেন্টে বলুন!</span></div>
+
+<!-- thumbnail-only -->
+<div class="series" id="thS" style="display:none">শখের বাড়ি টিপস</div>
+<div class="t h" id="thA" style="top:170px;display:none;font-size:120px">ঘর এলোমেলো?</div>
+<div class="t" id="thB" style="top:360px;display:none"><span class="pill red" style="font-size:86px">এই ৫টি জিনিস সরান! ❌</span></div>
+<div class="t" id="thC" style="top:1440px;display:none;color:var(--teal);font-weight:700;font-size:68px">আপনার ঘরে কোনটা আছে? 👀</div>
+
+<div id="cap"><span id="capText"></span></div>
+<div id="brand"><img src="../logo.jpg" alt=""><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+<div id="flash"></div>
+
+<script>
+const items = [
+  // n, header time, fix time, end, title, fix text, ring id, check id, bad id, good id, cam
+  [1, 3.95, 6.1, 8.55, 'প্লাস্টিকের ফুল', '✅ আসল গাছ রাখুন', 'plastic','plant', [430,440,1.7]],
+  [2, 8.55, 11.4, 15.4, 'দেয়ালে পুরনো ক্যালেন্ডার', '✅ খালি দেয়াল বা সুন্দর ছবি', 'calendar','art', [210,230,1.7]],
+  [3, 15.4, 18.1, 20.6, 'সোফার প্লাস্টিক কভার', '✅ সোফার সৌন্দর্য দেখান', 'cover', null, [650,470,1.45]],
+  [4, 20.6, 23.25, 26.15, 'অনেক ছোট শোপিস', '✅ কম জিনিসেই বেশি সুন্দর', 'many','few', [665,260,1.7]],
+  [5, 26.15, 28.9, 31.25, 'খাটের নিচে জমানো জিনিস', '✅ স্টোরেজ বক্সে গুছিয়ে রাখুন', 'clutter','boxes', [215,500,1.6]],
+];
+const bn = ['','১','২','৩','৪','৫'];
+let html = '';
+for (const [n] of items) html += `<div class="badge" id="b${n}">${bn[n]}</div>
+  <div class="t tip" id="h${n}"></div>
+  <div class="t" id="f${n}" style="top:330px"><span class="pill gr"></span></div>`;
+$('items').innerHTML = html;
+items.forEach(([n,,,,title,fix]) => { $('h'+n).textContent = title + ' ❌'; $('f'+n).firstChild.textContent = fix; });
+
+const layers = [['s0a',0,3.35,true],['s0b',0.25,3.35],['q1',31.25,34],['q2',32.85,34]];
+items.forEach(([n,a,f,b]) => { layers.push(['b'+n,a,b],['h'+n,a,b],['f'+n,f,b]); });
+
+const caps = [
+  [0,3.95,'আপনার ঘর এলোমেলো লাগার কারণ এই পাঁচটি জিনিস!'],
+  [3.95,6.1,'এক, প্লাস্টিকের ফুল।'],[6.1,8.55,'এর বদলে আসল গাছ রাখুন।'],
+  [8.55,11.4,'দুই, দেয়ালে পুরনো ক্যালেন্ডার।'],[11.4,15.4,'দেয়ালটা খালি রাখুন, অথবা একটা সুন্দর ছবি দিন।'],
+  [15.4,18.1,'তিন, সোফার প্লাস্টিক কভার।'],[18.1,20.6,'সোফার সৌন্দর্যটাই ঢেকে যায়।'],
+  [20.6,23.25,'চার, অনেক ছোট ছোট শোপিস।'],[23.25,26.15,'কম জিনিসেই ঘর বেশি সুন্দর লাগে।'],
+  [26.15,28.9,'পাঁচ, খাটের নিচে জমানো জিনিস।'],[28.9,31.25,'স্টোরেজ বক্সে গুছিয়ে রাখুন।'],
+  [31.25,34,'আপনার ঘরে কোনটা আছে? কমেন্টে বলুন!'],
+];
+const camKeys = [[0,450,350,1]];
+items.forEach(([n,a,f,b,,,,,c]) => { camKeys.push([a,c[0],c[1],c[2]]); camKeys.push([b-0.6,450,350,1]); });
+
+window.render = function(t, thumb){
+  runLayers(t, layers);
+  runCaps(t, caps);
+  // hook: rings pop one by one and pulse
+  for (let n=1;n<=5;n++){
+    const it=items[n-1];
+    const hookOn = ramp(t,0.25+(n-1)*0.4,0.45+(n-1)*0.4)*(1-ramp(t,3.3,3.6));
+    const itemOn = t>=it[1] && t<it[2]+0.4 ? 1 : 0;
+    const v = Math.max(hookOn, itemOn) * (0.55+0.45*pulse(t,9));
+    show('r'+n, thumb ? 1 : v);
+    // fix transition
+    const fx = eio(ramp(t,it[2],it[2]+0.6));
+    if (it[6]==='cover'){ const g=$('cover'); g.setAttribute('opacity',1-fx); g.setAttribute('transform',`translate(0 ${-260*fx})`); }
+    else { show(it[6],1-fx); show(it[7],fx); }
+    show('c'+n, thumb ? 0 : ramp(t,it[2]+0.3,it[2]+0.6)*(1-ramp(t,it[3]-0.3,it[3])));
+  }
+  // hook shake on text
+  if (t<1.5) $('s0b').style.transform += ` rotate(${Math.sin(t*30)*2*(1-ramp(t,0.6,1.5))}deg)`;
+  const c = camAt(t, camKeys);
+  camera($('svg'), c[1], c[2], thumb ? 1 : c[3]);
+  runFlash(t, []);
+};
+
+if (location.search.includes('thumb')) {
+  document.body.classList.add('thumb');
+  ['thS','thA','thB','thC'].forEach(id => { $(id).style.display='block'; $(id).style.opacity=1; });
+  $('thS').style.display='block';
+  render(0.0, true);
+  document.querySelectorAll('.badge,.tip,[id^=f],[id^=s0],[id^=q]').forEach(e=>e.style.opacity=0);
+  ['thS','thA','thB','thC'].forEach(id => $(id).style.opacity=1);
+} else render(0);
+</script>
+</body>
+</html>

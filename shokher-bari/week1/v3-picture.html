@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style> .tip { font-size:68px; top:175px; left:70px; } #s0a { font-size:96px; } </style>
+<script src="common.js"></script>
+</head>
+<body>
+<div id="band"></div>
+
+<div id="room">
+<svg id="svg" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0f4c5c"/></marker>
+        <marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c9a24a"/></marker></defs>
+  <rect width="900" height="600" fill="#f1ebdf"/>
+  <rect y="588" width="900" height="14" fill="#fffaf0"/>
+  <rect y="600" width="900" height="100" fill="#c08a55"/>
+  <g stroke="#a5713f" stroke-width="3"><line x1="0" y1="650" x2="900" y2="650"/><line x1="220" y1="600" x2="220" y2="650"/><line x1="610" y1="600" x2="610" y2="650"/><line x1="420" y1="650" x2="420" y2="700"/></g>
+
+  <!-- eye level line -->
+  <g id="eye" opacity="0">
+    <line x1="40" y1="283" x2="880" y2="283" stroke="#d64545" stroke-width="4" stroke-dasharray="16 12"/>
+    <text x="870" y="270" text-anchor="end" font-size="30" font-weight="700" fill="#d64545" font-family="Noto Sans Bengali">চোখের লেভেল 👁️</text>
+  </g>
+  <!-- person -->
+  <g id="person" opacity="0" fill="#0f4c5c">
+    <circle cx="110" cy="272" r="28"/>
+    <path d="M70 330 q40 -30 80 0 l12 140 h-26 l-6 130 h-20 l-6 -130 h-6 l-6 130 h-20 l-6 -130 h-26z"/>
+  </g>
+  <!-- floor-to-center dimension -->
+  <g id="dimF" opacity="0">
+    <line x1="760" y1="596" x2="760" y2="290" stroke="#0f4c5c" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <rect x="640" y="410" width="240" height="56" rx="12" fill="#0f4c5c"/>
+    <text x="760" y="449" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans Bengali">৪.৫–৫ ফুট</text>
+  </g>
+
+  <!-- sofa -->
+  <g id="sofa" opacity="0">
+    <rect x="240" y="413" width="420" height="110" rx="20" fill="#0f4c5c"/>
+    <rect x="228" y="470" width="50" height="118" rx="16" fill="#0c3e4b"/><rect x="622" y="470" width="50" height="118" rx="16" fill="#0c3e4b"/>
+    <rect x="270" y="500" width="360" height="80" rx="12" fill="#16697a"/>
+    <rect x="290" y="435" width="90" height="65" rx="14" fill="#c9a24a"/><rect x="520" y="435" width="90" height="65" rx="14" fill="#e6c372"/>
+    <rect x="245" y="586" width="16" height="12" fill="#5a3d22"/><rect x="640" y="586" width="16" height="12" fill="#5a3d22"/>
+  </g>
+  <!-- gap dimension -->
+  <g id="dimG" opacity="0">
+    <line x1="700" y1="366" x2="700" y2="410" stroke="#0f4c5c" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <line x1="600" y1="363" x2="720" y2="363" stroke="#0f4c5c" stroke-width="2" stroke-dasharray="6 6"/>
+    <rect x="715" y="358" width="170" height="56" rx="12" fill="#0f4c5c"/>
+    <text x="800" y="397" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans Bengali">৮–১০ ইঞ্চি</text>
+  </g>
+  <!-- width dimensions -->
+  <g id="dimW" opacity="0">
+    <line x1="244" y1="650" x2="656" y2="650" stroke="#fff" stroke-width="5" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+    <rect x="345" y="660" width="210" height="34" rx="10" fill="#fff"/>
+    <text x="450" y="686" text-anchor="middle" font-size="24" font-weight="700" fill="#0f4c5c" font-family="Noto Sans Bengali">সোফার পুরো চওড়া</text>
+    <line x1="314" y1="180" x2="586" y2="180" stroke="#c9a24a" stroke-width="5" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+    <rect x="375" y="125" width="150" height="44" rx="10" fill="#c9a24a"/>
+    <text x="450" y="157" text-anchor="middle" font-size="28" font-weight="700" fill="#0f4c5c" font-family="Noto Sans Bengali">২/৩ চওড়া</text>
+  </g>
+
+  <!-- picture -->
+  <g id="pic">
+    <line id="wire1" stroke="#555" stroke-width="2"/><line id="wire2" stroke="#555" stroke-width="2"/>
+    <rect id="frame" fill="#fff" stroke="#c9a24a" stroke-width="10" rx="4"/>
+    <rect id="inner" fill="#f4ead6"/>
+    <circle id="sun" r="14" fill="#e6c372"/>
+    <path id="hill" fill="#16697a"/>
+  </g>
+  <g id="bad" opacity="0">
+    <circle id="badRing" fill="none" stroke="#d64545" stroke-width="8"/>
+    <text id="badX" font-size="70" font-family="Noto Color Emoji">❌</text>
+    <g transform="translate(560 200) rotate(-6)"><rect x="0" y="0" width="230" height="64" rx="14" fill="#d64545"/>
+    <text x="115" y="44" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans Bengali">অনেক উঁচুতে!</text></g>
+  </g>
+  <text id="good" font-size="64" font-family="Noto Color Emoji" opacity="0">✅</text>
+</svg>
+</div>
+
+<div class="t h" id="s0a" style="top:120px">বেশিরভাগ মানুষ ছবি</div>
+<div class="t" id="s0b" style="top:270px"><span class="pill red" style="font-size:84px">ভুল উচ্চতায় টাঙায়! 📏</span></div>
+
+<div class="t tip" id="h1" style="text-align:center;left:0;right:0">📏 ছবির মাঝখান = চোখের লেভেল</div>
+<div class="t" id="f1" style="top:330px"><span class="pill gp">মেঝে থেকে ৪.৫–৫ ফুট উঁচুতে</span></div>
+<div class="t tip" id="h2" style="text-align:center;left:0;right:0">🛋️ সোফা বা খাটের ওপরে</div>
+<div class="t" id="f2" style="top:330px"><span class="pill gp">ফার্নিচার থেকে ৮–১০ ইঞ্চি ওপরে</span></div>
+<div class="t tip" id="h3" style="text-align:center;left:0;right:0">📐 ছবি কতটা চওড়া হবে?</div>
+<div class="t" id="f3" style="top:330px"><span class="pill gp">ফার্নিচারের ২/৩ ভাগ চওড়া</span></div>
+
+<!-- thumbnail-only -->
+<div class="series" id="thS" style="display:none">শখের বাড়ি টিপস</div>
+<div class="t h" id="thA" style="top:160px;display:none;font-size:104px">ছবি কত উঁচুতে</div>
+<div class="t h gold" id="thB" style="top:290px;display:none;font-size:104px">টাঙাবেন? 📏</div>
+<div class="t" id="thC" style="top:1440px;display:none"><span class="pill red" style="font-size:66px">বেশিরভাগ মানুষ ভুল করে! ❌</span></div>
+
+<div id="cap"><span id="capText"></span></div>
+<div id="brand"><img src="../logo.jpg" alt=""><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+
+<div id="end">
+  <div class="t h" id="e1" style="color:var(--teal);font-size:92px">আরও টিপস পেতে</div>
+  <div style="height:40px"></div>
+  <img id="elogo" class="t" src="../logo.jpg" alt="">
+  <div style="height:50px"></div>
+  <div class="t" id="e2"><span class="pill red" style="font-size:72px">➕ ফলো করুন</span></div>
+  <div style="height:30px"></div>
+  <div class="t" id="e3"><span class="pill gp" style="font-size:60px">💾 সেভ করে রাখুন</span></div>
+</div>
+<div id="flash"></div>
+
+<script>
+const layers=[['s0a',0,3.25,true],['s0b',0.25,3.25],
+  ['h1',3.3,9.4],['f1',5.9,9.4],['h2',9.45,14.9],['f2',11.2,14.9],['h3',14.95,18.9],['f3',15.9,18.9]];
+const caps=[[0,3.25,'বেশিরভাগ মানুষ ছবি ভুল উচ্চতায় টাঙায়!'],
+  [3.25,5.9,'ছবির মাঝখানটা থাকবে চোখের লেভেলে,'],[5.9,9.45,'মেঝে থেকে প্রায় সাড়ে চার থেকে পাঁচ ফুট উঁচুতে।'],
+  [9.45,14.95,'সোফা বা খাটের ওপরে টাঙালে, ফার্নিচার থেকে আট থেকে দশ ইঞ্চি ওপরে রাখুন।'],
+  [14.95,18.9,'আর ছবিটা হবে ফার্নিচারের প্রায় তিন ভাগের দুই ভাগ চওড়া।']];
+function setPic(cx,cy,w,h,rot){
+  const x=cx-w/2,y=cy-h/2;
+  const F=$('frame'); F.setAttribute('x',x);F.setAttribute('y',y);F.setAttribute('width',w);F.setAttribute('height',h);
+  const I=$('inner'); I.setAttribute('x',x+12);I.setAttribute('y',y+12);I.setAttribute('width',w-24);I.setAttribute('height',h-24);
+  $('sun').setAttribute('cx',x+w*0.72);$('sun').setAttribute('cy',y+h*0.32);
+  const b=y+h-12,l=x+12,r=x+w-12;
+  $('hill').setAttribute('d',`M${l} ${b} L${l+(r-l)*0.35} ${y+h*0.45} L${l+(r-l)*0.55} ${y+h*0.65} L${l+(r-l)*0.75} ${y+h*0.5} L${r} ${b}Z`);
+  $('wire1').setAttribute('x1',x+10);$('wire1').setAttribute('y1',y);$('wire1').setAttribute('x2',cx);$('wire1').setAttribute('y2',y-26);
+  $('wire2').setAttribute('x1',x+w-10);$('wire2').setAttribute('y1',y);$('wire2').setAttribute('x2',cx);$('wire2').setAttribute('y2',y-26);
+  $('pic').setAttribute('transform',`rotate(${rot} ${cx} ${y-26})`);
+  return {x,y,w,h};
+}
+window.render=function(t,thumb){
+  runLayers(t,layers); runCaps(t,caps);
+  // picture state
+  const m=eio(ramp(t,3.4,4.4));            // move to eye level
+  const g=eio(ramp(t,15.3,16.3));          // widen
+  let cx=450, cy=lerp(95,283,m), w=lerp(140,170,m), h=lerp(105,150,m);
+  h=lerp(h,160,ramp(t,9.5,10.2)); w=lerp(w,280,g);
+  const swing = t<3.3 ? Math.sin(t*4)*4*(1-ramp(t,2.5,3.3)) : 0;
+  if (thumb){ cy=95; w=140; h=105; }
+  const p=setPic(cx,cy,w,h,thumb?0:swing);
+  // wrong marker (hook)
+  const bad = thumb?1:ramp(t,0.3,0.55)*(1-ramp(t,3.2,3.4));
+  show('bad',bad);
+  const br=$('badRing'); br.setAttribute('cx',cx); br.setAttribute('cy',cy); br.setAttribute('r', (Math.max(w,h)/2+30)*(thumb?1:(1+0.06*pulse(t,10))));
+  $('badX').setAttribute('x',cx+w/2+10); $('badX').setAttribute('y',cy+30);
+  // eye level + person
+  show('eye', thumb?0:ramp(t,3.6,4.0)*(1-ramp(t,9.4,9.8)));
+  show('person', thumb?0:ramp(t,3.6,4.0)*(1-ramp(t,9.4,9.8)));
+  show('dimF', thumb?0:ramp(t,5.9,6.3)*(1-ramp(t,9.3,9.5)));
+  // sofa + gap
+  const so=eo(ramp(t,9.5,10.2));
+  const hookS = thumb?1:(1-ramp(t,3.3,3.6));
+  show('sofa',Math.max(so,hookS)); $('sofa').setAttribute('transform',`translate(0 ${t<3.6||thumb?0:(1-so)*140})`);
+  show('dimG', thumb?0:ramp(t,11.2,11.6)*(1-ramp(t,14.8,15.0)));
+  show('dimW', thumb?0:ramp(t,16.3,16.7));
+  // good tick
+  const gd = thumb?0:Math.max(ramp(t,4.4,4.7)*(1-ramp(t,9.3,9.5)), ramp(t,16.6,16.9));
+  const gt=$('good'); gt.setAttribute('opacity',gd); gt.setAttribute('x',p.x+p.w-20); gt.setAttribute('y',p.y+10);
+  // camera: slight push
+  const z = thumb?1:(t<3.3?lerp(1,1.06,ramp(t,0,3.3)):1);
+  camera($('svg'),450,350,z);
+  if(!thumb) runEnd(t,18.9,[['e1',19.05],['elogo',19.4],['e2',19.9],['e3',20.4]]);
+  runFlash(t,[]);
+};
+if (location.search.includes('thumb')) {
+  document.body.classList.add('thumb');
+  render(0.5,true);
+  document.querySelectorAll('.tip,[id^=f],[id^=s0]').forEach(e=>e.style.opacity=0);
+  ['thS','thA','thB','thC'].forEach(id => { $(id).style.display='block'; $(id).style.opacity=1; });
+} else render(0);
+</script>
+</body>
+</html>
