@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../week1/common.css"><script src="../week1/common.js"></script><script src="../lighting/scenes.js"></script>
+<style>
+#cold,#warm{position:absolute;inset:0}
+#money{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:700;font-size:120px;color:#d64545;text-shadow:0 6px 0 #fff,0 10px 30px #0006;opacity:0}
+#stamp{position:absolute;left:50%;top:300px;transform:translateX(-50%) rotate(-8deg);background:#d64545;color:#fff;font-weight:700;font-size:96px;padding:10px 50px;border-radius:24px;opacity:0;white-space:nowrap;box-shadow:0 20px 40px #0007}
+.chip{position:absolute;padding:8px 26px;border-radius:40px;background:#d64545;color:#fff;font-weight:700;font-size:52px;opacity:0;white-space:nowrap}
+.chip s{text-decoration-thickness:6px}
+</style></head><body>
+<div id="band"></div>
+<div id="room"><div id="cold"></div><div id="warm"></div>
+ <div id="money">৳ ০</div><div id="stamp">ভুল ধারণা! ❌</div>
+ <div class="chip" id="c1" style="left:40px;top:120px">❌ ভুল সোফা</div>
+ <div class="chip" id="c2" style="right:40px;top:230px">❌ ভুল পর্দা</div>
+ <div class="chip" id="c3" style="left:200px;top:360px">❌ ভুল রং</div>
+</div>
+<div class="t h" id="a1" style="top:140px;font-size:86px">ইন্টেরিয়র ডিজাইন মানেই</div>
+<div class="t" id="a2" style="top:310px"><span class="pill red" style="font-size:96px">লাখ লাখ টাকা? 😱</span></div>
+<div class="t h" id="b1" style="top:150px;font-size:88px">ডিজাইনার নিলে</div>
+<div class="t" id="b2" style="top:310px"><span class="pill gr" style="font-size:90px">টাকা বাঁচে 💰</span></div>
+<div class="t" id="b3" style="top:300px"><span class="pill red" style="font-size:68px">ভুল কেনাকাটা = টাকা নষ্ট 💸</span></div>
+<div class="t" id="b4" style="top:300px"><span class="pill gr" style="font-size:80px">✅ সেটা আর হয় না</span></div>
+<div class="t h" id="d1" style="top:150px;font-size:96px">বাজেট ছোট? 🤏</div>
+<div class="t" id="d2" style="top:320px"><span class="pill gp" style="font-size:76px">সেই বাজেটেই সুন্দর ঘর ✅</span></div>
+<div id="cap"><span id="capText"></span></div>
+<div id="brand"><img src="../logo.jpg"><div>শখের বাড়ি<span>INTERIOR DESIGN</span></div></div>
+<div id="end">
+ <div class="t h" id="e1" style="color:var(--teal);font-size:88px">💬 আপনার বাজেট কত?</div>
+ <div style="height:30px"></div>
+ <div class="t" id="e2"><span class="pill red" style="font-size:72px">কমেন্টে লিখুন 👇</span></div>
+ <div style="height:30px"></div>
+ <div class="t" id="e3" style="color:var(--teal);font-weight:700;font-size:54px">আমরা বলে দেব কী করা যায়</div>
+ <div style="height:50px"></div>
+ <img id="elogo" class="t" src="../logo.jpg">
+</div>
+<div id="flash"></div>
+<script>
+$('cold').innerHTML=bedroomSVG('cold');$('warm').innerHTML=bedroomSVG('warm');
+const L=[['a1',0,3.1,true],['a2',0.2,3.1],['b1',5.0,7.7],['b2',5.3,7.7],['b3',11.0,12.4],['b4',12.43,13.85],['d1',13.86,18.35],['d2',15.78,18.35]];
+const C=[[0,3.1,'ইন্টেরিয়র ডিজাইন মানেই কি লাখ লাখ টাকা?'],[3.1,5,'একদম ভুল ধারণা!'],[5,7.7,'আসলে ডিজাইনার নিলে টাকা বাঁচে।'],
+[7.7,12.43,'কারণ ভুল সোফা, ভুল পর্দা, ভুল রং কিনে যে টাকা নষ্ট হয়,'],[12.43,13.86,'সেটা আর হয় না।'],[13.86,15.78,'আপনার বাজেট যত ছোটই হোক,'],[15.78,18.39,'সেই বাজেটেই সুন্দর ঘর সম্ভব।']];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace(/\B(?=(\d{2})+(?!\d)\d{1}$)/g,'');
+const fmt=n=>{const s=String(n);let r=s.slice(-3),x=s.slice(0,-3);while(x.length>2){r=x.slice(-2)+','+r;x=x.slice(0,-2)}if(x)r=x+','+r;return r.replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])};
+window.render=function(t){
+ runLayers(t,L);runCaps(t,C);
+ const m=ramp(t,0.1,2.6);$('money').style.opacity=t<5?Math.min(1,m*4)*(1-ramp(t,3.1,3.3)):0;
+ $('money').textContent='৳ '+fmt(Math.round(Math.pow(m,2)*1500000/1000)*1000);
+ $('money').style.transform=`scale(${1+0.06*Math.sin(t*14)})`;
+ const s=ramp(t,3.15,3.4);$('stamp').style.opacity=s*(1-ramp(t,4.7,5));
+ $('stamp').style.transform=`translateX(-50%) rotate(-8deg) scale(${lerp(2,1,back(s))})`;
+ [[1,8.5],[2,9.6],[3,10.6]].forEach(([i,a])=>{const e=$('c'+i),v=ramp(t,a,a+0.25);e.style.opacity=v*(1-ramp(t,13.6,13.86));
+  e.style.transform=`scale(${lerp(1.6,1,back(v))})`;e.style.background=t>=12.43?'#2e9e5b':'#d64545';
+  e.innerHTML=t>=12.43?'✅ <s>'+['','ভুল সোফা','ভুল পর্দা','ভুল রং'][i]+'</s>':'❌ '+['','ভুল সোফা','ভুল পর্দা','ভুল রং'][i];});
+ const w=eio(ramp(t,15.9,16.8));$('warm').style.clipPath=`inset(0 0 0 ${100-100*w}%)`;
+ $('room').style.transform=`scale(${1+0.04*ramp(t,0,18)})`;
+ runEnd(t,18.35,[['e1',18.45],['e2',19.7],['e3',20.2],['elogo',20.6]]);
+ runFlash(t,[5.0,13.86]);
+};render(0);
+</script></body></html>
