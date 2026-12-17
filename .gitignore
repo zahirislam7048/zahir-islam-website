@@ -1,3 +1,9 @@
 local-seo-tool/config.php
 *.db
 .DS_Store
+
+# Claude SEO runtime (rebuilt per session)
+.claude/skills/seo/.venv*
+.claude/skills/seo/ms-playwright/
+.claude/skills/seo/runtime-state.json
+__pycache__/
